@@ -4,153 +4,234 @@ from pathlib import Path
 from decimal import Decimal, InvalidOperation
 from owlready2 import get_ontology
 
+# ============================================================
+# PERCENTWISE — INTELLIGENT PERCENTAGE TUTOR
+# Developed by Namraj
+# OWL Ontology + Python + Streamlit
+# ============================================================
+
 st.set_page_config(
-    page_title="PercentWise | Learn percentages",
+    page_title="PercentWise | Learn Percentages",
     page_icon="📘",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# ------------------------- CUSTOM DESIGN -------------------------
+# ============================================================
+# CUSTOM UI DESIGN
+# ============================================================
 
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-}
-.stApp {
-    background:
-      radial-gradient(circle at 8% 3%, rgba(92,190,170,.13), transparent 26%),
-      radial-gradient(circle at 95% 8%, rgba(255,190,105,.13), transparent 24%),
-      #f6f8fc;
-    color: #17243a;
-}
-[data-testid="stHeader"] {
-    background: rgba(246,248,252,.88);
-}
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #172b4d 0%, #213d63 100%);
-}
-[data-testid="stSidebar"] * {
-    color: #f5f8ff !important;
-}
-[data-testid="stSidebar"] [data-testid="stMetricValue"] {
-    color: white !important;
-}
-[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
-    color: #cbd8ee !important;
-}
-.hero {
-    padding: 1.6rem 1.8rem;
-    border-radius: 24px;
-    color: white;
-    background: linear-gradient(115deg, #1c8c83, #2466a5 58%, #6557b8);
-    box-shadow: 0 12px 30px rgba(35,82,130,.18);
-    margin-bottom: 1.3rem;
-}
-.hero h1 {
-    color: white;
-    font-size: 2.25rem;
-    margin: 0 0 .35rem 0;
-}
-.hero p {
-    color: #e8f5ff;
-    margin: 0;
-    font-size: 1.03rem;
-}
-.eyebrow {
-    color: #d5fff4;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    font-size: .72rem;
-    margin-bottom: .55rem;
-}
-.section-kicker {
-    color: #21877e;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-    font-size: .72rem;
-    margin-bottom: .25rem;
-}
-.question-card {
-    background: white;
-    border: 1px solid #e6ebf3;
-    border-radius: 20px;
-    padding: 1.35rem 1.5rem;
-    box-shadow: 0 7px 22px rgba(27,50,82,.06);
-    margin-bottom: 1rem;
-}
-.topic-chip {
-    display: inline-block;
-    padding: .35rem .75rem;
-    border-radius: 999px;
-    background: #e6f6f2;
-    color: #16786e;
-    font-weight: 700;
-    font-size: .78rem;
-    margin-bottom: .65rem;
-}
-.small-muted {
-    color: #718096;
-    font-size: .88rem;
-}
-.feature-card {
-    background: white;
-    border: 1px solid #e6ebf3;
-    border-radius: 17px;
-    padding: 1rem 1.1rem;
-    min-height: 112px;
-    box-shadow: 0 5px 16px rgba(27,50,82,.045);
-}
-.feature-card .icon {
-    font-size: 1.45rem;
-}
-.feature-card h4 {
-    margin: .25rem 0;
-    color: #20324e;
-    font-size: 1rem;
-}
-.feature-card p {
-    margin: 0;
-    color: #718096;
-    font-size: .83rem;
-}
-div.stButton > button,
-div.stFormSubmitButton > button {
-    border-radius: 11px;
-    font-weight: 700;
-    min-height: 2.7rem;
-}
-div.stButton > button[kind="primary"],
-div.stFormSubmitButton > button[kind="primary"] {
-    background: linear-gradient(90deg, #168f83, #2879b8);
-    border: 0;
-    color: white;
-}
-[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e6ebf3;
-    border-radius: 15px;
-    padding: .8rem 1rem;
-}
-[data-testid="stProgressBar"] > div > div {
-    background: #1c9b8d;
-}
-.footer-note {
-    text-align: center;
-    color: #8290a4;
-    font-size: .78rem;
-    padding: 1.2rem 0 .5rem 0;
-}
-</style>
-""", unsafe_allow_html=True)
+    html, body, [class*="css"] {
+        font-family: 'DM Sans', sans-serif;
+    }
 
+    .stApp {
+        background:
+          radial-gradient(circle at 8% 3%, rgba(92, 190, 170, .13), transparent 26%),
+          radial-gradient(circle at 95% 8%, rgba(255, 190, 105, .13), transparent 24%),
+          #f6f8fc;
+        color: #17243a;
+    }
 
-# ------------------------- ONTOLOGY CONNECTION -------------------------
+    [data-testid="stHeader"] {
+        background: rgba(246,248,252,.88);
+    }
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #172b4d 0%, #213d63 100%);
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #f5f8ff !important;
+    }
+
+    /* Sidebar dashboard cards */
+
+    [data-testid="stSidebar"] [data-testid="stMetric"] {
+        background: rgba(255, 255, 255, .10) !important;
+        border: 1px solid rgba(255, 255, 255, .22) !important;
+        border-radius: 18px !important;
+        padding: 1rem 1.1rem !important;
+        margin: .75rem 0 !important;
+        box-shadow: 0 6px 18px rgba(5, 18, 40, .12);
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMetricLabel"],
+    [data-testid="stSidebar"] [data-testid="stMetricLabel"] *,
+    [data-testid="stSidebar"] [data-testid="stMetricDelta"] {
+        color: #d5e2f5 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMetricValue"],
+    [data-testid="stSidebar"] [data-testid="stMetricValue"] * {
+        color: #ffffff !important;
+        font-weight: 800 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMetric"] svg {
+        color: #ffd166 !important;
+        fill: #ffd166 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+        color: #cbd8ee !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
+        background: rgba(255, 255, 255, .12) !important;
+        border: 1px solid rgba(255, 255, 255, .25) !important;
+        border-radius: 12px !important;
+    }
+
+    /* Hero section */
+
+    .hero {
+        padding: 1.6rem 1.8rem;
+        border-radius: 24px;
+        color: white;
+        background: linear-gradient(
+            115deg,
+            #1c8c83 0%,
+            #2466a5 58%,
+            #6557b8 100%
+        );
+        box-shadow: 0 12px 30px rgba(35, 82, 130, .18);
+        margin-bottom: 1.3rem;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: 2.25rem;
+        margin: 0 0 .35rem 0;
+    }
+
+    .hero p {
+        color: #e8f5ff;
+        margin: 0;
+        font-size: 1.03rem;
+    }
+
+    .eyebrow {
+        color: #d5fff4;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        font-size: .72rem;
+        margin-bottom: .55rem;
+    }
+
+    .section-kicker {
+        color: #21877e;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        font-size: .72rem;
+        margin-bottom: .25rem;
+    }
+
+    /* Question card */
+
+    .question-card {
+        background: white;
+        border: 1px solid #e6ebf3;
+        border-radius: 20px;
+        padding: 1.35rem 1.5rem;
+        box-shadow: 0 7px 22px rgba(27, 50, 82, .06);
+        margin-bottom: 1rem;
+    }
+
+    .topic-chip {
+        display: inline-block;
+        padding: .35rem .75rem;
+        border-radius: 999px;
+        background: #e6f6f2;
+        color: #16786e;
+        font-weight: 700;
+        font-size: .78rem;
+        margin-bottom: .65rem;
+    }
+
+    .small-muted {
+        color: #718096;
+        font-size: .88rem;
+    }
+
+    /* Feature cards */
+
+    .feature-card {
+        background: white;
+        border: 1px solid #e6ebf3;
+        border-radius: 17px;
+        padding: 1rem 1.1rem;
+        min-height: 112px;
+        box-shadow: 0 5px 16px rgba(27, 50, 82, .045);
+    }
+
+    .feature-card .icon {
+        font-size: 1.45rem;
+    }
+
+    .feature-card h4 {
+        margin: .25rem 0;
+        color: #20324e;
+        font-size: 1rem;
+    }
+
+    .feature-card p {
+        margin: 0;
+        color: #718096;
+        font-size: .83rem;
+    }
+
+    /* Buttons */
+
+    div.stButton > button,
+    div.stFormSubmitButton > button {
+        border-radius: 11px;
+        font-weight: 700;
+        min-height: 2.7rem;
+    }
+
+    div.stButton > button[kind="primary"],
+    div.stFormSubmitButton > button[kind="primary"] {
+        background: linear-gradient(90deg, #168f83, #2879b8);
+        border: 0;
+        color: white;
+    }
+
+    /* Metrics */
+
+    [data-testid="stMetric"] {
+        background: white;
+        border: 1px solid #e6ebf3;
+        border-radius: 15px;
+        padding: .8rem 1rem;
+    }
+
+    [data-testid="stProgressBar"] > div > div {
+        background: #1c9b8d;
+    }
+
+    .footer-note {
+        text-align: center;
+        color: #8290a4;
+        font-size: .78rem;
+        padding: 1.2rem 0 .5rem 0;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ============================================================
+# ONTOLOGY FILE LOCATION
+# ============================================================
 
 ROOT = Path(__file__).resolve().parent
 
@@ -161,7 +242,13 @@ OWL_CANDIDATES = [
 
 
 def friendly_topic_name(entity):
-    raw = str(entity.label.first()) if getattr(entity, "label", None) else entity.name
+
+    raw = (
+        str(entity.label.first())
+        if getattr(entity, "label", None)
+        else entity.name
+    )
+
     raw = raw.replace("Topic_", "").replace("_", " ")
 
     known = {
@@ -173,8 +260,15 @@ def friendly_topic_name(entity):
         "FractionToPercentage": "Fraction to percentage",
     }
 
-    return known.get(entity.name.replace("Topic_", ""), raw)
+    return known.get(
+        entity.name.replace("Topic_", ""),
+        raw
+    )
 
+
+# ============================================================
+# LOAD OWL ONTOLOGY USING OWLREADY2
+# ============================================================
 
 @st.cache_resource
 def load_knowledge():
@@ -185,19 +279,27 @@ def load_knowledge():
     )
 
     if owl_path is None:
-        expected = " or ".join(str(p) for p in OWL_CANDIDATES)
+
+        expected = " or ".join(
+            str(p) for p in OWL_CANDIDATES
+        )
+
         raise FileNotFoundError(
             "Could not find percentage_its.owl. "
             "Put it beside app.py or inside an ontology folder. "
             f"Checked: {expected}"
         )
 
-    onto = get_ontology(owl_path.as_uri()).load()
+    onto = get_ontology(
+        owl_path.as_uri()
+    ).load()
 
     topics = {}
 
     for concept in onto.PercentageConcept.instances():
+
         label = friendly_topic_name(concept)
+
         topics[label] = concept
 
     questions = []
@@ -210,6 +312,7 @@ def load_knowledge():
             continue
 
         topic = topic_objs[0]
+
         topic_label = friendly_topic_name(topic)
 
         hints = list(q.hasHint)
@@ -217,30 +320,52 @@ def load_knowledge():
         levels = list(q.hasDifficulty)
 
         questions.append({
-            "code": q.questionCode.first() if q.questionCode else q.name,
+
+            "code": (
+                q.questionCode.first()
+                if q.questionCode
+                else q.name
+            ),
+
             "topic": topic_label,
+
             "topic_entity": topic,
-            "text": q.questionText.first() if q.questionText else "Question text unavailable.",
-            "answer": float(q.correctAnswer.first()),
+
+            "text": (
+                q.questionText.first()
+                if q.questionText
+                else "Question text unavailable."
+            ),
+
+            "answer": float(
+                q.correctAnswer.first()
+            ),
+
             "hint": (
                 hints[0].hintText.first()
                 if hints and hints[0].hintText
                 else "Break the calculation into one small step at a time."
             ),
+
             "worked": (
                 explanations[0].explanationText.first()
                 if explanations and explanations[0].explanationText
                 else "Review the calculation and try a similar question."
             ),
+
             "difficulty": (
                 levels[0].label.first()
                 if levels and levels[0].label
                 else "Beginner"
             ),
+
             "entity": q,
+
         })
 
-    available = {q["topic"] for q in questions}
+    available = {
+        q["topic"] for q in questions
+    }
 
     topics = {
         label: entity
@@ -251,36 +376,54 @@ def load_knowledge():
     return onto, topics, questions, owl_path
 
 
+# ============================================================
+# HANDLE ONTOLOGY ERRORS
+# ============================================================
+
 try:
+
     ontology, TOPICS, QUESTIONS, OWL_PATH = load_knowledge()
 
 except Exception as exc:
 
-    st.markdown("""
-    <div class="hero">
-        <div class="eyebrow">Your friendly percentage tutor</div>
-        <h1>📘 PercentWise</h1>
-        <p>Build confidence with percentages, one step at a time.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="hero">
+          <div class="eyebrow">Your friendly percentage tutor</div>
+          <h1>📘 PercentWise</h1>
+          <p>Build confidence with percentages, one step at a time.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    st.error("PercentWise could not load its OWL knowledge base.")
+    st.error(
+        "PercentWise could not load its OWL knowledge base."
+    )
 
     st.warning(
-        "Make sure percentage_its.owl is uploaded either "
-        "beside app.py or inside a folder named ontology."
+        "On GitHub, make sure percentage_its.owl is uploaded "
+        "either in the same folder as app.py or in a folder "
+        "named ontology."
     )
 
     st.exception(exc)
+
     st.stop()
 
 
 if not QUESTIONS or not TOPICS:
-    st.error("No usable questions or topics were found in the ontology.")
+
+    st.error(
+        "The ontology loaded, but no usable questions/topics were found."
+    )
+
     st.stop()
 
 
-# ------------------------- SESSION DATA -------------------------
+# ============================================================
+# SESSION STATE
+# ============================================================
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = []
@@ -298,7 +441,12 @@ if "answered_questions" not in st.session_state:
     st.session_state.answered_questions = set()
 
 
+# ============================================================
+# LEARNING FUNCTIONS
+# ============================================================
+
 def topic_questions(topic_label):
+
     return [
         q for q in QUESTIONS
         if q["topic"] == topic_label
@@ -306,17 +454,21 @@ def topic_questions(topic_label):
 
 
 def recent_accuracy(attempts, window=5):
+
     recent = attempts[-window:]
 
     return (
         sum(a["correct"] for a in recent) / len(recent)
-        if recent else None
+        if recent
+        else None
     )
 
 
 def suggested_level():
 
-    rate = recent_accuracy(st.session_state.attempts)
+    rate = recent_accuracy(
+        st.session_state.attempts
+    )
 
     if rate is None or len(st.session_state.attempts) < 3:
         return "Beginner"
@@ -333,6 +485,7 @@ def suggested_level():
 def answer_feedback(correct):
 
     if correct:
+
         return (
             "Brilliant work! You got it right. "
             "Keep that momentum going!"
@@ -341,7 +494,7 @@ def answer_feedback(correct):
     return (
         "Good effort — learning takes practice. "
         "Check the hint and worked solution, "
-        "then try a similar question."
+        "then have another go at a similar question."
     )
 
 
@@ -358,7 +511,9 @@ def format_level(level):
     return "🌱 Beginner"
 
 
-# ------------------------- SIDEBAR -------------------------
+# ============================================================
+# SIDEBAR DASHBOARD
+# ============================================================
 
 attempts = st.session_state.attempts
 
@@ -370,7 +525,8 @@ correct_count = sum(
 
 accuracy = (
     correct_count / total * 100
-    if total else 0
+    if total
+    else 0
 )
 
 topic_names = list(TOPICS.keys())
@@ -380,9 +536,14 @@ with st.sidebar:
 
     st.markdown("## 🎓 Your learning space")
 
-    st.caption("A little practice every day adds up.")
+    st.caption(
+        "A little practice every day adds up."
+    )
 
-    st.metric("Questions tried", total)
+    st.metric(
+        "Questions tried",
+        total
+    )
 
     st.metric(
         "Your accuracy",
@@ -401,7 +562,8 @@ with st.sidebar:
     selected_topic = st.selectbox(
         "Learning topic",
         topic_names,
-        label_visibility="collapsed"
+        format_func=lambda x: x,
+        label_visibility="collapsed",
     )
 
     st.markdown("---")
@@ -414,7 +576,7 @@ with st.sidebar:
 
     st.caption(
         "Your suggested level is a simple prototype estimate "
-        "based on recent answers, not a formal assessment."
+        "based on recent answers, not a formal assessment of mastery."
     )
 
     st.markdown("---")
@@ -427,66 +589,95 @@ with st.sidebar:
     )
 
 
-# ------------------------- WELCOME HEADER -------------------------
+# ============================================================
+# MAIN HEADER
+# ============================================================
 
-st.markdown("""
-<div class="hero">
-    <div class="eyebrow">Learn • Practise • Improve</div>
-    <h1>📘 PercentWise</h1>
-    <p>
+st.markdown(
+    """
+    <div class="hero">
+      <div class="eyebrow">Learn • Practise • Improve</div>
+      <h1>📘 PercentWise</h1>
+      <p>
         Your friendly percentage tutor.
         Learn at your own pace and celebrate every step forward.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+      </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 
-# ------------------------- FEATURE CARDS -------------------------
+# ============================================================
+# FEATURE CARDS
+# ============================================================
 
 m1, m2, m3 = st.columns(3)
 
 with m1:
-    st.markdown("""
-    <div class="feature-card">
-        <div class="icon">🧠</div>
-        <h4>Learn the method</h4>
-        <p>Hints and clear worked explanations guide each step.</p>
-    </div>
-    """, unsafe_allow_html=True)
+
+    st.markdown(
+        """
+        <div class="feature-card">
+            <div class="icon">🧠</div>
+            <h4>Learn the method</h4>
+            <p>Hints and clear worked explanations guide each step.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 with m2:
-    st.markdown("""
-    <div class="feature-card">
-        <div class="icon">🎯</div>
-        <h4>Practise your way</h4>
-        <p>Choose a percentage topic and work at your own pace.</p>
-    </div>
-    """, unsafe_allow_html=True)
+
+    st.markdown(
+        """
+        <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h4>Practise your way</h4>
+            <p>Choose a percentage topic and work at your own pace.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 with m3:
-    st.markdown("""
-    <div class="feature-card">
-        <div class="icon">📈</div>
-        <h4>See your progress</h4>
-        <p>Track your attempts, accuracy and suggested revision.</p>
-    </div>
-    """, unsafe_allow_html=True)
+
+    st.markdown(
+        """
+        <div class="feature-card">
+            <div class="icon">📈</div>
+            <h4>See your progress</h4>
+            <p>Track your attempts, accuracy and suggested revision.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 st.write("")
 
 
-# ------------------------- CURRENT QUESTION -------------------------
+# ============================================================
+# SELECT QUESTION
+# ============================================================
 
 items = topic_questions(selected_topic)
 
 idx = (
-    st.session_state.question_index.get(selected_topic, 0)
-    % len(items)
+    st.session_state.question_index.get(
+        selected_topic,
+        0
+    ) % len(items)
 )
 
 q = items[idx]
 
+
+# ============================================================
+# MAIN LESSON AREA
+# ============================================================
 
 main_col, side_col = st.columns(
     [1.8, 1],
@@ -498,12 +689,14 @@ with main_col:
 
     st.markdown(
         '<div class="section-kicker">Your lesson</div>',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
     st.subheader(selected_topic)
 
-    progress_in_topic = (idx + 1) / len(items)
+    progress_in_topic = (
+        (idx + 1) / len(items)
+    )
 
     st.progress(
         progress_in_topic,
@@ -512,33 +705,45 @@ with main_col:
 
     st.markdown(
         '<div class="question-card">',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
     st.markdown(
         f'<span class="topic-chip">{format_level(q["difficulty"])}</span>',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
     st.markdown("### ✏️ Have a go!")
 
-    st.markdown(f"## {q['text']}")
+    st.markdown(
+        f"## {q['text']}"
+    )
 
     st.markdown(
         f'<div class="small-muted">Question reference: {q["code"]}</div>',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown(
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    # Hint
 
     with st.expander("💡 Need a little hint?"):
+
         st.info(q["hint"])
 
-    question_key = f'{selected_topic}_{q["code"]}'
+    question_key = (
+        f'{selected_topic}_{q["code"]}'
+    )
 
     already_answered = (
         question_key in st.session_state.answered_questions
     )
+
+    # Answer form
 
     with st.form(
         f"answer_form_{selected_topic}_{idx}",
@@ -550,15 +755,17 @@ with main_col:
             placeholder="Type a number, for example 12 or 56.5",
             help="Enter the number only. Leave out the £ sign and % symbol.",
             key=f"answer_{selected_topic}_{idx}",
-            disabled=already_answered
+            disabled=already_answered,
         )
 
         submitted = st.form_submit_button(
             "Check my answer",
             type="primary",
             use_container_width=True,
-            disabled=already_answered
+            disabled=already_answered,
         )
+
+    # Check answer
 
     if submitted:
 
@@ -573,24 +780,41 @@ with main_col:
             )
 
             record = {
+
                 "topic": selected_topic,
+
                 "question": q["code"],
+
                 "answer": float(value),
+
                 "correct": correct,
-                "time": datetime.now().isoformat(timespec="seconds")
+
+                "time": datetime.now().isoformat(
+                    timespec="seconds"
+                ),
+
             }
 
-            st.session_state.attempts.append(record)
+            st.session_state.attempts.append(
+                record
+            )
 
-            st.session_state.answered_questions.add(question_key)
+            st.session_state.answered_questions.add(
+                question_key
+            )
 
             if correct:
+
                 st.session_state.points += 10
 
             st.session_state.last_result = {
+
                 "question_key": question_key,
+
                 "correct": correct,
-                "worked": q["worked"]
+
+                "worked": q["worked"],
+
             }
 
             st.rerun()
@@ -600,6 +824,8 @@ with main_col:
             st.error(
                 "Please enter a valid number, such as 12 or 56.5."
             )
+
+    # Feedback
 
     result = st.session_state.last_result
 
@@ -624,7 +850,9 @@ with main_col:
             expanded=True
         ):
 
-            st.write(result["worked"])
+            st.write(
+                result["worked"]
+            )
 
         if st.button(
             "Continue to next question →",
@@ -657,31 +885,40 @@ with main_col:
             st.rerun()
 
 
-# ------------------------- ONTOLOGY INFORMATION -------------------------
+# ============================================================
+# ONTOLOGY INFORMATION PANEL
+# ============================================================
 
 with side_col:
 
     st.markdown(
         '<div class="section-kicker">Knowledge behind the lesson</div>',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
-    st.markdown("### 🧩 Ontology connection")
+    st.markdown(
+        "### 🧩 Ontology connection"
+    )
 
-    st.markdown("""
-    <div class="feature-card">
-        <h4>Powered by your OWL knowledge base</h4>
-        <p>
+    st.markdown(
+        """
+        <div class="feature-card">
+          <h4>Powered by your OWL knowledge base</h4>
+          <p>
             PercentWise reads its learning topics, questions,
-            hints, explanations and difficulty levels from
-            the Protégé ontology.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+            hints, explanations and difficulty levels
+            from the Protégé ontology.
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.write("")
 
-    st.caption(f"Ontology file: `{OWL_PATH.name}`")
+    st.caption(
+        f"Ontology file: `{OWL_PATH.name}`"
+    )
 
     st.write(
         "**Topic concept:**",
@@ -699,10 +936,16 @@ with side_col:
 
     if prerequisites:
 
-        st.write("**Recommended prior learning:**")
+        st.write(
+            "**Recommended prior learning:**"
+        )
 
         for concept in prerequisites:
-            st.write("•", friendly_topic_name(concept))
+
+            st.write(
+                "•",
+                friendly_topic_name(concept)
+            )
 
     else:
 
@@ -720,13 +963,15 @@ with side_col:
     )
 
 
-# ------------------------- LEARNING PROGRESS -------------------------
+# ============================================================
+# LEARNING PROGRESS DASHBOARD
+# ============================================================
 
 st.markdown("---")
 
 st.markdown(
     '<div class="section-kicker">Your learning journey</div>',
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
 
 st.header("📊 Your progress")
@@ -752,11 +997,20 @@ if attempts:
 
     p1, p2, p3, p4 = st.columns(4)
 
-    p1.metric("Total attempts", len(attempts))
+    p1.metric(
+        "Total attempts",
+        len(attempts)
+    )
 
-    p2.metric("Correct answers", correct_count)
+    p2.metric(
+        "Correct answers",
+        correct_count
+    )
 
-    p3.metric("Accuracy", f"{accuracy:.0f}%")
+    p3.metric(
+        "Accuracy",
+        f"{accuracy:.0f}%"
+    )
 
     p4.metric(
         "Points",
@@ -802,7 +1056,9 @@ else:
     )
 
 
-# ------------------------- ONTOLOGY INVENTORY -------------------------
+# ============================================================
+# ONTOLOGY QUESTION INVENTORY
+# ============================================================
 
 with st.expander("🔍 View ontology question inventory"):
 
@@ -815,21 +1071,39 @@ with st.expander("🔍 View ontology question inventory"):
             {
                 "Question ID": x["code"],
                 "Topic": x["topic"],
-                "Difficulty": x["difficulty"]
+                "Difficulty": x["difficulty"],
             }
             for x in QUESTIONS
         ],
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
     )
 
 
-# ------------------------- FOOTER -------------------------
+# ============================================================
+# FOOTER
+# ============================================================
 
-st.markdown("""
-<div class="footer-note">
-    PercentWise is an educational prototype.
-    A wrong answer is not proof of a specific misconception.
-    Progress and points are stored for this session only.
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="footer-note">
+      PercentWise is an educational prototype. A wrong answer is not proof of a
+      specific misconception. Progress and points are stored for this session only.
+    </div>
+
+    <div style="
+        margin-top: 2.2rem;
+        padding: 1.2rem 0 .6rem;
+        border-top: 1px solid rgba(148, 163, 184, .28);
+        text-align: center;
+        color: #94a3b8;
+        font-size: .88rem;
+        letter-spacing: .02em;
+    ">
+      Developed by <strong style="color:#dbeafe;">Namraj</strong>
+      <span style="padding: 0 .35rem;">·</span>
+      © 2026 PercentWise. All rights reserved.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
