@@ -1,0 +1,14 @@
+PercentWise ontology overview
+Namespace: http://www.semanticweb.org/percentwise/ontology#
+
+Classes:
+LearningConcept > PercentageConcept > [PercentageOfNumber, Discount, PercentageIncrease,
+PercentageDecrease, DecimalToPercentage, FractionToPercentage]
+LearningResource > [Question, Hint, Explanation, Feedback]
+LearnerActivity > [Student, Attempt]
+Misconception > [DirectAdditionMisconception, DiscountAdditionMisconception, ConversionMisconception]
+DifficultyLevel > [Beginner, Intermediate, Advanced]
+
+Runtime question data is stored as OWL individuals. The Python app loads the ontology using Owlready2,
+queries PercentageConcept and Question individuals, then uses Python for numerical calculations,
+answer validation and session-level learner adaptation.

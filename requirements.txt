@@ -1,0 +1,2 @@
+streamlit>=1.30
+owlready2>=0.46
